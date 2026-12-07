@@ -2,14 +2,15 @@
 // Run every pre-flight check in order; print one line each, dump output only for failures.
 import { spawn } from "node:child_process";
 
-const PM =
-  process.env.npm_config_user_agent?.startsWith("bun") || process.versions.bun ? "bun" : "pnpm";
 const CHECKS = ["check:names", "lint", "check:format", "test", "build"];
 
 const run = (name) =>
   new Promise((resolve) => {
     const start = Date.now();
-    const child = spawn(PM, ["run", name], { stdio: ["ignore", "pipe", "pipe"], env: process.env });
+    const child = spawn("bun", ["run", name], {
+      stdio: ["ignore", "pipe", "pipe"],
+      env: process.env,
+    });
     let out = "";
     child.stdout.on("data", (d) => (out += d));
     child.stderr.on("data", (d) => (out += d));

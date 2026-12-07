@@ -13,12 +13,12 @@ The full URL and naming rules are in [docs/SPEC.md](docs/SPEC.md) — read it be
 ## Commands
 
 ```bash
-bun install             # or pnpm install (Node >= 22)
+bun install             # Bun is the only package manager (scripts run on Node >= 22 or Bun)
 bun run build           # dist/ — fonts from the Fontsource packages + public/ + catalog + search page
-pnpm dev                # build, then preview dist/ at http://localhost:5003 (CORS + cache headers like production)
+bun run dev             # build, then preview dist/ at http://localhost:5003 (CORS + cache headers like production)
 bun run check           # names + lint + format + test + build (the pre-commit hook runs it)
 bun run format          # oxfmt --write
-pnpm favicon            # regenerate public/favicon.ico from public/favicon.svg (after editing the svg)
+bun run favicon         # regenerate public/favicon.ico from public/favicon.svg (after editing the svg)
 ```
 
 ## Layout
@@ -35,7 +35,7 @@ dist/                   build output (gitignored) — the folder that gets deplo
 ```
 
 Fonts are never committed: they are built from pinned Fontsource npm versions
-(`devDependencies`, exact versions, both lockfiles committed).
+(`devDependencies`, exact versions, `bun.lock` committed).
 
 ## Deploy (Project Hub, GitHub Actions)
 

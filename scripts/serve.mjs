@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Serve dist/ locally with the same CORS and cache headers as public/_headers (rough preview).
-//   pnpm dev   (builds, then serves on http://localhost:5003; `node scripts/serve.mjs [port]` serves the last build)
+//   bun run dev   (builds, then serves on http://localhost:5003; `node scripts/serve.mjs [port]` serves the last build)
 import { createReadStream, existsSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, extname, join, normalize } from "node:path";

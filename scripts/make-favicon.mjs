@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Regenerate public/favicon.ico from public/favicon.svg (16, 32 and 48 px, PNG-compressed ICO).
-//   pnpm favicon      run after editing public/favicon.svg, then commit both files
+//   bun run favicon   run after editing public/favicon.svg, then commit both files
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";

@@ -12,7 +12,7 @@ The source of https://cdn.cmss.io: fonts, later js/css/images. Read
 
 - Code and comments in English. Replies in Chinese.
 - **Dependencies are pinned**: exact versions in `package.json` (no `^` / `~`), `bun add -E <pkg>`; commit
-  `bun.lock` and `pnpm-lock.yaml` together (`pnpm install --lockfile-only` after `bun add`).
+  `bun.lock`. Bun is the only package manager (no pnpm/npm lockfiles).
 - **Every tracked file and folder is lowercase, words joined with `-`** (`build-fonts.mjs`). Exceptions are
   listed in `scripts/check-names.mjs` (`*.md` in UPPER-KEBAB, `LICENSE`, dotfiles, `_headers`).
 - Scripts are plain ESM `.mjs` (Node >= 22 and Bun both run them); no TypeScript build step.
@@ -28,7 +28,7 @@ publishes it through Project Hub (https://pm.cmss.io/deploy.md). Secrets `PROJEC
 
 ## Commands
 
-`pnpm dev` (build + preview on :5003) `| build | check | format | lint | test | favicon` (`bun run <name>` works too). Single test:
+`bun run dev` (build + preview on :5003) `| build | check | format | lint | test | favicon`. Single test:
 `node --test --test-name-pattern="<name>" tests/<file>.test.mjs`.
 
 ## Layout
@@ -38,5 +38,5 @@ publishes it through Project Hub (https://pm.cmss.io/deploy.md). Secrets `PROJEC
 `scripts/lib/catalog.mjs` (`index.json`). `site/index.html` is the search page. `public/_headers` is the
 response-header file (Cloudflare-style). `scripts/lib/spec.mjs` holds the naming regexes — the one place for them.
 
-`public/favicon.svg` is the source of the icon; after editing it run `pnpm favicon` to regenerate
+`public/favicon.svg` is the source of the icon; after editing it run `bun run favicon` to regenerate
 `public/favicon.ico` (`scripts/make-favicon.mjs`, uses `sharp`) and commit both.
