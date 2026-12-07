@@ -18,6 +18,39 @@
     "css": ["wght.css", "wght-italic.css"]
   },
   {
+    "id": "ibm-plex-mono",
+    "family": "IBM Plex Mono",
+    "pkg": "@fontsource/ibm-plex-mono",
+    "css": [
+      "100.css",
+      "100-italic.css",
+      "200.css",
+      "200-italic.css",
+      "300.css",
+      "300-italic.css",
+      "400.css",
+      "400-italic.css",
+      "500.css",
+      "500-italic.css",
+      "600.css",
+      "600-italic.css",
+      "700.css",
+      "700-italic.css"
+    ]
+  },
+  {
+    "id": "ibm-plex-sans",
+    "family": "IBM Plex Sans",
+    "pkg": "@fontsource-variable/ibm-plex-sans",
+    "css": ["wght.css", "wght-italic.css"]
+  },
+  {
+    "id": "inter",
+    "family": "Inter",
+    "pkg": "@fontsource-variable/inter",
+    "css": ["wght.css", "wght-italic.css"]
+  },
+  {
     "id": "jetbrains-mono",
     "family": "JetBrains Mono",
     "pkg": "@fontsource-variable/jetbrains-mono",
@@ -58,6 +91,12 @@
     "family": "Plus Jakarta Sans",
     "pkg": "@fontsource-variable/plus-jakarta-sans",
     "css": ["wght.css", "wght-italic.css"]
+  },
+  {
+    "id": "source-serif-4",
+    "family": "Source Serif 4",
+    "pkg": "@fontsource-variable/source-serif-4",
+    "css": ["opsz.css", "opsz-italic.css"]
   },
   {
     "id": "space-grotesk",
