@@ -48,6 +48,7 @@ test("everything in dist follows <type>/<name>/<version>/<file> (or is a root fi
     "_headers",
     "favicon.svg",
     "favicon.ico",
+    "404.html",
     "fonts/index.json",
   ]);
   for (const f of files) {
@@ -163,4 +164,9 @@ test("make-favicon: the ICO holds 16, 32 and 48 px PNG images rendered from favi
       `image ${i} is a PNG`,
     );
   }
+});
+
+test("404.html: a missing path answers 404, not the search page as 200", () => {
+  assert.ok(files.includes("404.html"));
+  assert.match(readFileSync(join(dist, "404.html"), "utf8"), /Not found/);
 });
