@@ -2,9 +2,279 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Not found · cdn.cmss.io</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Not found · cmss CDN</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1d43c8" />
+    <!-- Served for any missing path, at any depth: every address here is absolute. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <script>
+      // The theme the search page saved, before first paint.
+      try {
+        var saved = localStorage.getItem("theme");
+        if (saved === "light" || saved === "dark") document.documentElement.dataset.theme = saved;
+      } catch (e) {}
+    </script>
+    <style>
+      /* The search page's tokens (site/index.html), so both pages read as one site. */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f3f5fa, #0b0f1c);
+        --surface: light-dark(#ffffff, #131929);
+        --text: light-dark(#10162a, #eef1fa);
+        --muted: light-dark(#566079, #9aa5c0);
+        --line: light-dark(#dce1ec, #252d43);
+        --accent: light-dark(#1d4ed8, #8fb0ff);
+        --cobalt: #1d43c8;
+        --cobalt-deep: #122a8c;
+        --cobalt-lit: #3f6dff;
+        --guide: #ffc46b;
+        --gutter: 16px;
+        --radius: 22px;
+        --ui: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+        --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      *,
+      ::before,
+      ::after {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font: 16px/1.5 var(--ui);
+        -webkit-font-smoothing: antialiased;
+      }
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+      a {
+        color: var(--accent);
+      }
+      code {
+        font-family: var(--mono);
+        font-size: 0.875em;
+        overflow-wrap: anywhere;
+      }
+      .wrap {
+        width: 100%;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+      }
+      .hero {
+        color: #fff;
+        background:
+          radial-gradient(90% 70% at 20% 15%, var(--cobalt-lit), transparent 70%),
+          linear-gradient(160deg, var(--cobalt), var(--cobalt-deep));
+      }
+      .hero :focus-visible {
+        outline-color: #fff;
+      }
+      .top {
+        padding-top: calc(12px + env(safe-area-inset-top));
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 44px;
+        color: inherit;
+        font-weight: 700;
+        font-size: 18px;
+        text-decoration: none;
+      }
+      .brand svg {
+        width: 30px;
+        height: 30px;
+      }
+      .hero-grid {
+        display: grid;
+        gap: 8px;
+        align-items: end;
+        padding-block: 20px 36px;
+      }
+      .code {
+        position: relative;
+        margin: 0;
+        font-size: clamp(5.5rem, 30vw, 11rem);
+        font-weight: 800;
+        line-height: 0.9;
+        letter-spacing: -0.05em;
+        font-variant-numeric: tabular-nums;
+      }
+      /* The specimen sheet's guide lines: baseline and x-height, in the hero's amber. */
+      .code::before,
+      .code::after {
+        content: "";
+        position: absolute;
+        inset-inline: -8px;
+        border-top: 1px dashed var(--guide);
+        opacity: 0.75;
+      }
+      .code::before {
+        bottom: 0.08em;
+      }
+      .code::after {
+        top: 0.12em;
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 8vw, 3.25rem);
+        font-weight: 750;
+        line-height: 1.05;
+        letter-spacing: -0.035em;
+        text-wrap: balance;
+      }
+      .lede {
+        max-width: 46ch;
+        margin: 14px 0 0;
+        color: rgb(255 255 255 / 0.86);
+        font-size: 1.0625rem;
+        text-wrap: pretty;
+      }
+      main {
+        flex: 1;
+        padding-block: 28px 40px;
+      }
+      .card {
+        max-width: 640px;
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--surface);
+      }
+      .card h2 {
+        margin: 0 0 6px;
+        font-size: 1.125rem;
+      }
+      .card p {
+        margin: 0;
+        color: var(--muted);
+      }
+      .shape {
+        display: block;
+        margin: 12px 0;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: light-dark(#edf0f7, #0d1220);
+        color: var(--text);
+      }
+      .shape b {
+        color: var(--accent);
+        font-weight: 600;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 0 18px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--text);
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .btn.primary {
+        border-color: transparent;
+        background: var(--accent);
+        color: light-dark(#ffffff, #0b0f1c);
+      }
+      footer {
+        padding-block: 0 calc(24px + env(safe-area-inset-bottom));
+        color: var(--muted);
+        font-size: 0.875rem;
+      }
+      @media (min-width: 760px) {
+        :root {
+          --gutter: 32px;
+        }
+        .hero-grid {
+          grid-template-columns: auto 1fr;
+          gap: 40px;
+          padding-block: 40px 56px;
+        }
+        .card {
+          padding: 28px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <p>Not found. Every file has an explicit version: <a href="/">search the catalog</a>.</p>
+    <header class="hero">
+      <div class="wrap">
+        <div class="top">
+          <a class="brand" href="/">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <rect width="32" height="32" rx="7" fill="#fff" />
+              <path d="M9 22V10h3l4 7 4-7h3v12h-3v-7l-4 7-4-7v7z" fill="#1d43c8" />
+            </svg>
+            cmss CDN
+          </a>
+        </div>
+        <div class="hero-grid">
+          <p class="code" aria-hidden="true">404</p>
+          <div>
+            <h1>Nothing at this address.</h1>
+            <p class="lede">The file does not exist, or the address is not quite right. <code id="path"></code></p>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="card">
+        <h2>Every file has an explicit version</h2>
+        <p>Addresses follow one shape, and there is no <code>latest</code>:</p>
+        <code class="shape">/<b>type</b>/<b>name</b>/<b>version</b>/<b>file</b></code>
+        <p>For example <code>/fonts/inter/5.3.1/inter.css</code>. Look up the name and version in the catalog.</p>
+        <div class="actions">
+          <a class="btn primary" href="/">Search the catalog</a>
+          <a class="btn" href="/index.json">index.json</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap">
+      <p>cdn.cmss.io · fonts, scripts, stylesheets, images, readable from any site.</p>
+    </footer>
+
+    <script>
+      document.getElementById("path").textContent = location.pathname;
+      // Set in the site's own font, as the search page is; the system font stands in until then.
+      fetch("/index.json")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((doc) => {
+          const own = (doc?.items || []).find((i) => i.type === "fonts" && i.name === "hanken-grotesk");
+          if (!own) return;
+          const l = document.createElement("link");
+          l.rel = "stylesheet";
+          l.href = "/" + own.entry;
+          document.head.append(l);
+        })
+        .catch(() => {});
+    </script>
   </body>
 </html>
