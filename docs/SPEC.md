@@ -16,7 +16,7 @@ https://cdn.cmss.io/<type>/<name>/<version>/<file>
 Root files: `/index.html` (search page), `/favicon.svg` and `/favicon.ico` (its icon), `/index.json` (catalog of everything), `/fonts/index.json`
 (the fonts only), `/_headers` (response headers, Cloudflare-style), `/404.html` (the answer to any other path, with status 404:
 without it Cloudflare Pages answers a missing path with the search page and status 200, which a page linking a missing
-stylesheet would then read as CSS).
+stylesheet would then read as CSS; it is styled like the search page and uses only absolute addresses, as it is served at any depth).
 
 ## Rules
 

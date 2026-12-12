@@ -170,3 +170,10 @@ test("404.html: a missing path answers 404, not the search page as 200", () => {
   assert.ok(files.includes("404.html"));
   assert.match(readFileSync(join(dist, "404.html"), "utf8"), /Not found/);
 });
+
+test("404.html: every address is absolute, as it is served at any depth", () => {
+  const html = readFileSync(join(dist, "404.html"), "utf8");
+  const refs = [...html.matchAll(/\b(?:href|src)="([^"]*)"/g)].map((m) => m[1]);
+  assert.ok(refs.length > 0);
+  for (const ref of refs) assert.match(ref, /^\//, `relative address in 404.html: ${ref}`);
+});
