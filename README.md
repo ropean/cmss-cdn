@@ -40,7 +40,7 @@ Fonts are never committed: they are built from pinned Fontsource npm versions
 ## Deploy (Project Hub, GitHub Actions)
 
 `.github/workflows/deploy.yml` installs, runs `bun run check` (which builds `dist/`), then publishes `dist/`
-with the Project Hub deploy client (`https://pm.cmss.io/deploy.sh`, see https://pm.cmss.io/deploy.md). It
+with the Project Hub deploy client (`https://pm.ropean.org/deploy.sh`, see https://pm.ropean.org/deploy.md). It
 runs on:
 
 - a **published GitHub release**,
@@ -51,14 +51,14 @@ Two settings are needed (repository **Settings → Secrets and variables → Act
 
 | Name                     | Where     | Value                                                                    |
 | ------------------------ | --------- | ------------------------------------------------------------------------ |
-| `PROJECT_HUB_URL`        | Secrets   | The deploy URL: `https://pm.cmss.io/api/deploy`                          |
+| `PROJECT_HUB_URL`        | Secrets   | The deploy URL: `https://pm.ropean.org/api/deploy`                          |
 | `PROJECT_HUB_DEPLOY_KEY` | Secrets   | The project's deploy key (`phk_…`, from the project's **Deploys** card)  |
 
 The key is the only credential: keep it as a secret, never in a commit, log or URL. Local deploy:
 
 ```bash
 bun run build
-PROJECT_HUB_DEPLOY_KEY=phk_... sh -c 'curl -fsSL https://pm.cmss.io/deploy.sh | sh -s -- dist https://pm.cmss.io/api/deploy'
+PROJECT_HUB_DEPLOY_KEY=phk_... sh -c 'curl -fsSL https://pm.ropean.org/deploy.sh | sh -s -- dist https://pm.ropean.org/api/deploy'
 ```
 
 Notes:
